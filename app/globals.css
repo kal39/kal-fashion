@@ -1,0 +1,263 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --primary: #2563eb;
+  --secondary: #7c3aed;
+  --accent: #f472b6;
+  --glass: rgba(255, 255, 255, 0.7);
+  --glass-border: rgba(255, 255, 255, 0.3);
+}
+
+/* 1. Realistic Background & Typography */
+body {
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  
+  background-image: 
+    radial-gradient(at 0% 0%, rgba(37, 99, 235, 0.05) 0px, transparent 50%),
+    radial-gradient(at 100% 0%, rgba(124, 58, 237, 0.05) 0px, transparent 50%);
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 2. Glassmorphism Header */
+header {
+  backdrop-filter: blur(12px) saturate(180%);
+  background-color: rgba(255, 255, 255, 0.8) !important;
+  border-bottom: 1px solid var(--glass-border);
+}
+
+/* 3. Realistic Input Fields */
+input, textarea {
+  background: white !important;
+  border: 1px solid #e2e8f0 !important;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.02) inset;
+}
+
+input:focus, textarea:focus {
+  border-color: var(--primary) !important;
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1) !important;
+  transform: translateY(-1px);
+}
+
+/* 4. "Magnetic" Premium Buttons */
+button, .btn {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  letter-spacing: -0.01em;
+  position: relative;
+  overflow: hidden;
+}
+
+button:hover {
+  filter: brightness(1.1);
+  transform: translateY(-2px);
+}
+
+button:active {
+  transform: translateY(0px) scale(0.98);
+}
+
+/* 5. Product Card Realism */
+.bg-white.rounded-2xl {
+  border: 1px solid rgba(0,0,0,0.05);
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.04), 0 8px 10px -6px rgba(0, 0, 0, 0.04);
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.bg-white.rounded-2xl:hover {
+  box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.1);
+  transform: translateY(-8px) scale(1.01);
+  border-color: rgba(37, 99, 235, 0.1);
+}
+
+/* 6. Realistic Emojis/Icons Placeholders */
+[class*="bg-gradient-to-br"] {
+  position: relative;
+  overflow: hidden;
+}
+
+[class*="bg-gradient-to-br"]::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.4) 0%, transparent 100%);
+  pointer-events: none;
+}
+
+/* 7. Enhanced Hero Section */
+h1 {
+  letter-spacing: -0.04em !important;
+  line-height: 1.1 !important;
+}
+
+/* 8. Modern Navigation Pills */
+nav button {
+  position: relative;
+}
+
+nav button::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 0;
+  height: 2px;
+  background: var(--primary);
+  transition: all 0.3s ease;
+  transform: translateX(-50%);
+}
+
+nav button:hover::after {
+  width: 60%;
+}
+
+/* 9. Contact Info Cards */
+.grid .bg-white.rounded-2xl.shadow-xl {
+  background: linear-gradient(to bottom right, #ffffff, #fcfdff);
+  border: 1px solid rgba(255,255,255,0.8);
+}
+
+/* 10. Smooth Page Transitions */
+.AnimatePresence > div {
+  transform-origin: top;
+}
+
+/* High-End Shadow Utility */
+.shadow-2xl {
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.08) !important;
+}
+
+/* Footer Sophistication */
+footer {
+  background: #0f172a !important; /* Richer Midnight Blue */
+  border-top: 1px solid rgba(255,255,255,0.05);
+}
+footer h4 {
+  text-align: center;
+  color: #f8fafc;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-size: 0.9rem !important;
+  margin-bottom: 1.5rem !important;
+}
+
+footer .text-gray-400 {
+  text-align: center; /* Centers the "Premium online shopping..." text */
+  line-height: 1.6;
+}
+
+footer .grid {
+  gap: 3rem !important; /* Gives sections breathing room */
+}
+/* Footer Quick Links Stylization */
+footer .space-y-2 {
+  display: flex;
+  flex-direction: column;
+  align-items: center; /* This centers the list items */
+  gap: 12px;
+}
+
+footer .space-y-2 button {
+  background: transparent !important; /* Removes the white box in your image */
+  border: none !important;
+  padding: 0;
+  color: #94a3b8; /* Elegant slate color */
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+footer .space-y-2 button:hover {
+  color: #ffffff !important;
+  transform: translateY(-2px);
+}
+
+/* Adds a small stylish dot next to the link on hover */
+footer .space-y-2 button::before {
+  content: '•';
+  position: absolute;
+  left: -15px;
+  opacity: 0;
+  transition: all 0.3s ease;
+  color: #3b82f6;
+}
+
+footer .space-y-2 button:hover::before {
+  opacity: 1;
+}
+/* Social Media Row Fix */
+.grid.grid-cols-3.sm\:grid-cols-6 {
+  display: flex !important; /* Forces it into a row */
+  flex-wrap: wrap;
+  justify-content: center; /* Centers the whole row */
+  gap: 15px;
+}
+
+/* Make each social icon look like a premium "pill" */
+.grid.grid-cols-3.sm\:grid-cols-6 a {
+  display: flex;
+  flex-direction: row !important; /* Icon and text side-by-side */
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px !important;
+  border-radius: 9999px !important; /* Perfect pill shape */
+  min-width: 120px;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) !important;
+}
+
+.grid.grid-cols-3.sm\:grid-cols-6 a:hover {
+  transform: scale(1.05) translateY(-3px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+  filter: brightness(1.1);
+}
+
+.grid.grid-cols-3.sm\:grid-cols-6 span {
+  font-weight: 600;
+  margin-top: 0 !important; /* Resets the text position */
+  font-size: 0.85rem;
+}
+/* Bento Grid Styling */
+.rounded-3xl {
+  border-radius: 1.5rem !important;
+}
+
+/* Hero Text Spacing */
+h1 span {
+  display: inline-block;
+  padding-right: 1rem;
+}
+
+/* Newsletter Input Transparency */
+input[type="email"] {
+  backdrop-filter: blur(10px);
+}
+
+/* Animation for the Hero images */
+@keyframes slowZoom {
+  from { transform: scale(1); }
+  to { transform: scale(1.1); }
+}
+
+.hero-zoom {
+  animation: slowZoom 20s infinite alternate linear;
+}
+
+/* Trust Bar Hover Effect */
+.group:hover .group-hover\:bg-blue-600 {
+  transform: rotate(10deg);
+}
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+.no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
